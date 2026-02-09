@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aksa Daniel | Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeInUp 1s forwards;
+    }
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: none;
+      letter-spacing: 0.02em;
+      scroll-behavior: smooth;
+      }
+    }
+
+    body {
+      background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+      color: #222;
+      min-height: 100vh;
+      padding-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    /* Header */
+    header {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      background: rgba(67, 206, 162, 0.25);
+      color: #fff;
+      padding: 20px;
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+      border-radius: 32px;
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      margin: 40px auto 32px auto;
+      border-radius: 24px;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+    }
+
+    header h1 {
+      font-size: 5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      animation: fadeInUp 1.2s 0.1s both;
+      border-radius: 0 0 24px 24px;
+      box-shadow: 0 4px 24px 0 rgba(31, 38, 135, 0.10);
+    }
+
+    header p {
+      font-size: 2rem;
+      opacity: 0.9;
+      animation: fadeInUp 1.2s 0.3s both;
+      gap: 32px;
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 8px 18px;
+      z-index: 1000;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 80px 32px;
+      border-radius: 32px;
+      box-shadow: 0 4px 24px 0 rgba(31, 38, 135, 0.07);
+      background: rgba(255,255,255,0.10);
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffe53b;
+      text-shadow: 0 2px 8px #ff512f99;
+    }
+
+      font-weight: 700;
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 80px 20px;
+    }
+
+    section h2 {
+      font-size: 1.2rem;
+      color: #333;
+      line-height: 2.1;
+      font-size: 3rem;
+      margin-bottom: 40px;
+      color: #ff512f;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+      gap: 28px;
+    }
+
+    /* About */
+    .about p {
+      text-align: center;
+      max-width: 700px;
+      margin: auto;
+      font-size: 1.05rem;
+    }
+
+      border-radius: 20px;
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 20px;
+    }
+
+    .skill {
+      background: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 4px 24px 0 rgba(31, 38, 135, 0.10);
+      transform: scale(1.10) rotate(-2deg);
+      -webkit-backdrop-filter: blur(8px) saturate(180%);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      padding: 15px;
+      text-align: center;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      border-radius: 28px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      animation: fadeInUp 1.2s 0.2s both;
+    }
+
+    .skill:hover {
+      transform: scale(1.08) rotate(-2deg);
+      box-shadow: 0 8px 24px #ffd20055;
+    }
+
+    /* Projects */
+    /* Carousel Styles */
+    .carousel-container {
+      position: relative;
+      max-width: 600px;
+      margin: 0 auto 40px auto;
+      padding: 0 10px;
+    }
+    .carousel {
+      overflow: hidden;
+      border-radius: 18px;
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+      background: rgba(255, 255, 255, 0.25);
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+    }
+    .carousel-slide {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 220px;
+      padding: 40px 30px;
+      text-align: center;
+      font-size: 1.5rem;
+      transition: opacity 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+      opacity: 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+    .carousel-slide.active {
+      display: flex;
+      opacity: 1;
+      width: 48px;
+      height: 48px;
+    }
+    .carousel-slide h3 {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      color: #ff2525;
+      font-weight: 700;
+    }
+    .carousel-btn {
+      position: absolute;
+      box-shadow: 0 8px 24px #ff512f55;
+      top: 50%;
+      transform: translateY(-50%);
+      background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      gap: 18px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 20px;
+      box-shadow: 0 4px 24px 0 rgba(31, 38, 135, 0.10);
+      padding: 32px 24px;
+      font-size: 2rem;
+      cursor: pointer;
+      z-index: 2;
+      transition: background 0.3s;
+      padding: 14px;
+    }
+    .carousel-btn:hover {
+      background: #ff512f;
+      background: rgba(255,255,255,0.45);
+      box-shadow: 0 2px 8px #ff512f22;
+    .carousel-btn.prev {
+      left: -22px;
+    }
+    .carousel-btn.next {
+      right: -22px;
+    }
+
+    /* Contact */
+    .contact-form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+      opacity: 1;
+      background: linear-gradient(135deg, #ffe53b 0%, #ff2525 100%);
+      color: #fff;
+      box-shadow: 0 8px 32px #ff512f55;
+    .contact-form textarea {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      background: #f1f1f1;
+    }
+      border-radius: 24px 24px 0 0;
+      margin: 48px auto 0 auto;
+      max-width: 900px;
+      box-shadow: 0 4px 24px 0 rgba(31, 38, 135, 0.10);
+
+    .contact-form button {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ff512f 0%, #dd2476 100%);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact-form button:hover {
+      opacity: 0.9;
+    }
+
+    #status {
+      text-align: center;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+    }
+
+    /* Responsive */
+    @media(max-width:768px) {
+      header h1 {
+        font-size: 2.3rem;
+      }
+      header p {
+        font-size: 1.1rem;
+      }
+      section h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Home -->
+  <header id="home">
+    <h1>Aksa Daniel</h1>
+    <p>Web Developer • Programmer • Student</p>
+  </header>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>
+      Hi, I’m Aksa Daniel. I am passionate about creating clean, user-friendly
+      websites using HTML, CSS, and JavaScript. I enjoy learning new technologies
+      and building creative projects.
+    </p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>My Skills</h2>
+    <div class="skills-container">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">Python</div>
+      <div class="skill">C</div>
+      <div class="skill">Git</div>
+    </div>
+  </section>
+
+  <!-- Carousel Section -->
+  <section id="projects">
+    <h2>Featured Projects</h2>
+    <div class="carousel-container">
+      <div class="carousel">
+        <div class="carousel-slide active">
+          <h3>Portfolio Website</h3>
+          <p>Personal responsive portfolio made using HTML, CSS, and JavaScript.</p>
+        </div>
+        <div class="carousel-slide">
+          <h3>Student Management System</h3>
+          <p>A mini project for managing student data efficiently.</p>
+        </div>
+        <div class="carousel-slide">
+          <h3>Calculator App</h3>
+          <p>Simple calculator application built using JavaScript.</p>
+        </div>
+      </div>
+      <button class="carousel-btn prev">&#10094;</button>
+      <button class="carousel-btn next">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+
+    <form class="contact-form" id="contactForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <p id="status"></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Aksa Daniel | All Rights Reserved</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Carousel functionality
+    const slides = document.querySelectorAll('.carousel-slide');
+    const prevBtn = document.querySelector('.carousel-btn.prev');
+    const nextBtn = document.querySelector('.carousel-btn.next');
+    let currentSlide = 0;
+
+    function showSlide(idx) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === idx);
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    nextBtn.addEventListener('click', nextSlide);
+    prevBtn.addEventListener('click', prevSlide);
+
+    // Auto-slide every 5 seconds
+    setInterval(nextSlide, 5000);
+
+    // Contact form
+    const form = document.getElementById("contactForm");
+    const status = document.getElementById("status");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const message = document.getElementById("message").value;
+
+      if(name && email && message) {
+        status.textContent = "Thank you, " + name + "! Your message has been sent.";
+        status.style.color = "green";
+        form.reset();
+      } else {
+        status.textContent = "Please fill all fields.";
+        status.style.color = "red";
+      }
+    });
+  </script>
+
+</body>
+</html>
